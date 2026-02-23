@@ -1,0 +1,577 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=yes">
+    <title>Jeunes Talents Benin - Publicité Mobile</title>
+    <!-- Font Awesome for Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 1200px;
+            width: 100%;
+            background: rgba(255,255,255,0.95);
+            backdrop-filter: blur(10px);
+            border-radius: 30px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+            overflow: hidden;
+            padding: 30px;
+            border: 1px solid rgba(255,255,255,0.5);
+        }
+
+        /* En-tête */
+        .header {
+            text-align: center;
+            margin-bottom: 30px;
+            position: relative;
+        }
+
+        .header h1 {
+            font-size: 2.5rem;
+            color: #1e3c72;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.1);
+        }
+
+        .header h1 i {
+            color: #f39c12;
+            margin: 0 10px;
+        }
+
+        .header p {
+            font-size: 1.2rem;
+            color: #2c3e50;
+            background: #f8f9fa;
+            display: inline-block;
+            padding: 10px 25px;
+            border-radius: 50px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            margin-top: 10px;
+        }
+
+        .header p i {
+            color: #27ae60;
+            margin-right: 8px;
+        }
+
+        /* Bannière info */
+        .info-banner {
+            background: #2c3e50;
+            color: white;
+            padding: 15px;
+            border-radius: 20px;
+            margin-bottom: 30px;
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-around;
+            align-items: center;
+            font-size: 1rem;
+            box-shadow: 0 10px 20px rgba(0,0,0,0.2);
+        }
+
+        .info-banner div {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .info-banner i {
+            font-size: 1.8rem;
+            color: #f1c40f;
+        }
+
+        /* Cartes des groupes */
+        .group-cards {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 25px;
+            margin-bottom: 40px;
+        }
+
+        .card {
+            background: white;
+            border-radius: 25px;
+            padding: 25px 20px;
+            flex: 1 1 280px;
+            max-width: 320px;
+            text-align: center;
+            transition: all 0.3s ease;
+            box-shadow: 0 15px 30px rgba(0,0,0,0.15);
+            border: 2px solid transparent;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .card:hover {
+            transform: translateY(-15px);
+            border-color: #f39c12;
+            box-shadow: 0 25px 40px rgba(0,0,0,0.2);
+        }
+
+        .card.popular {
+            border: 3px solid #f39c12;
+            transform: scale(1.02);
+        }
+
+        .card.popular::before {
+            content: "🔥 Populaire";
+            position: absolute;
+            top: 10px;
+            right: -30px;
+            background: #f39c12;
+            color: white;
+            padding: 5px 40px;
+            transform: rotate(45deg);
+            font-size: 0.8rem;
+            font-weight: bold;
+            box-shadow: 0 3px 10px rgba(0,0,0,0.2);
+        }
+
+        .card .emoji-badge {
+            font-size: 3rem;
+            margin-bottom: 10px;
+        }
+
+        .card h3 {
+            font-size: 2rem;
+            color: #1e3c72;
+            margin-bottom: 15px;
+            font-weight: 800;
+        }
+
+        .card .tasks {
+            background: #f0f3f8;
+            padding: 12px;
+            border-radius: 15px;
+            margin: 15px 0;
+            font-size: 1.3rem;
+            font-weight: 600;
+            color: #e67e22;
+        }
+
+        .card .tasks i {
+            margin-right: 8px;
+            color: #27ae60;
+        }
+
+        .card .salary {
+            font-size: 2rem;
+            font-weight: 800;
+            color: #27ae60;
+            margin: 10px 0;
+            background: #e8f8f5;
+            padding: 10px;
+            border-radius: 20px;
+        }
+
+        .card .salary small {
+            font-size: 1rem;
+            color: #2c3e50;
+            font-weight: normal;
+        }
+
+        .card .fee {
+            background: #fef9e7;
+            padding: 10px;
+            border-radius: 15px;
+            font-size: 1.2rem;
+            margin: 15px 0;
+            color: #c0392b;
+            font-weight: 600;
+        }
+
+        .card .fee i {
+            color: #f1c40f;
+        }
+
+        .card button {
+            background: #1e3c72;
+            color: white;
+            border: none;
+            padding: 15px 30px;
+            border-radius: 50px;
+            font-size: 1.2rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: 0.3s;
+            width: 100%;
+            box-shadow: 0 5px 15px rgba(30,60,114,0.4);
+        }
+
+        .card button:hover {
+            background: #f39c12;
+            transform: scale(0.98);
+        }
+
+        /* Formulaire d'inscription */
+        .inscription-section {
+            background: linear-gradient(145deg, #ffffff, #f0f3f8);
+            border-radius: 30px;
+            padding: 30px;
+            margin-top: 20px;
+            box-shadow: inset 0 2px 10px rgba(0,0,0,0.05), 0 10px 20px rgba(0,0,0,0.1);
+        }
+
+        .inscription-section h2 {
+            text-align: center;
+            font-size: 2rem;
+            color: #1e3c72;
+            margin-bottom: 25px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 15px;
+        }
+
+        .form-row {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 20px;
+            margin-bottom: 20px;
+        }
+
+        .form-group {
+            flex: 1 1 250px;
+        }
+
+        .form-group label {
+            display: block;
+            font-weight: 600;
+            margin-bottom: 8px;
+            color: #2c3e50;
+            font-size: 1rem;
+        }
+
+        .form-group label i {
+            color: #f39c12;
+            width: 25px;
+        }
+
+        .form-control {
+            width: 100%;
+            padding: 14px 18px;
+            border: 2px solid #e0e7ef;
+            border-radius: 15px;
+            font-size: 1rem;
+            transition: 0.3s;
+            background: white;
+        }
+
+        .form-control:focus {
+            border-color: #1e3c72;
+            outline: none;
+            box-shadow: 0 5px 15px rgba(30,60,114,0.2);
+        }
+
+        select.form-control {
+            appearance: none;
+            background-image: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="%232c3e50" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"></polyline></svg>');
+            background-repeat: no-repeat;
+            background-position: right 18px center;
+            background-size: 16px;
+        }
+
+        .phone-hint {
+            font-size: 0.9rem;
+            color: #7f8c8d;
+            margin-top: 5px;
+        }
+
+        .prix-affiche {
+            background: #e8f5e9;
+            padding: 15px 20px;
+            border-radius: 20px;
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: #2e7d32;
+            display: inline-block;
+            margin: 15px 0;
+            border: 2px dashed #4caf50;
+        }
+
+        .btn-whatsapp {
+            background: #25D366;
+            color: white;
+            border: none;
+            padding: 18px 30px;
+            font-size: 1.5rem;
+            font-weight: bold;
+            border-radius: 60px;
+            width: 100%;
+            cursor: pointer;
+            transition: 0.3s;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 15px;
+            box-shadow: 0 10px 20px rgba(37, 211, 102, 0.4);
+            margin-top: 20px;
+        }
+
+        .btn-whatsapp:hover {
+            background: #128C7E;
+            transform: scale(1.02);
+        }
+
+        .btn-whatsapp i {
+            font-size: 2rem;
+        }
+
+        footer {
+            text-align: center;
+            margin-top: 30px;
+            color: #34495e;
+            font-weight: 500;
+            opacity: 0.8;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .container { padding: 15px; }
+            .header h1 { font-size: 2rem; }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- En-tête -->
+        <div class="header">
+            <h1>
+                <i class="fas fa-bullhorn"></i> 
+                Jeunes Talents Bénin 
+                <i class="fas fa-mobile-alt"></i>
+            </h1>
+            <p>
+                <i class="fas fa-check-circle"></i>
+                Gagnez de l'argent en faisant des publicités depuis votre téléphone
+            </p>
+        </div>
+
+        <!-- Bandeau d'informations -->
+        <div class="info-banner">
+            <div><i class="fas fa-tasks"></i> Paiement chaque semaine</div>
+            <div><i class="fas fa-clock"></i> Travail flexible</div>
+            <div><i class="fas fa-phone-alt"></i> Contact direct 2290145484875</div>
+        </div>
+
+        <!-- Cartes des groupes -->
+        <div class="group-cards">
+            <!-- Groupe 1 -->
+            <div class="card">
+                <div class="emoji-badge">📱</div>
+                <h3>Groupe 1</h3>
+                <div class="tasks"><i class="fas fa-check-circle"></i> 10 tâches/jour</div>
+                <div class="salary">5 000 F <small>/semaine</small></div>
+                <div class="fee"><i class="fas fa-ticket-alt"></i> Inscription: 2 200 F</div>
+                <button onclick="selectGroup(1, 'Groupe 1', 10, 5000, 2200)"><i class="fas fa-pen"></i> Choisir ce groupe</button>
+            </div>
+
+            <!-- Groupe 2 (Populaire) -->
+            <div class="card popular">
+                <div class="emoji-badge">🚀</div>
+                <h3>Groupe 2</h3>
+                <div class="tasks"><i class="fas fa-check-circle"></i> 25 tâches/jour</div>
+                <div class="salary">12 000 F <small>/semaine</small></div>
+                <div class="fee"><i class="fas fa-ticket-alt"></i> Inscription: 3 500 F</div>
+                <button onclick="selectGroup(2, 'Groupe 2', 25, 12000, 3500)"><i class="fas fa-pen"></i> Choisir ce groupe</button>
+            </div>
+
+            <!-- Groupe 3 -->
+            <div class="card">
+                <div class="emoji-badge">💎</div>
+                <h3>Groupe 3</h3>
+                <div class="tasks"><i class="fas fa-check-circle"></i> 40 tâches/jour</div>
+                <div class="salary">20 000 F <small>/semaine</small></div>
+                <div class="fee"><i class="fas fa-ticket-alt"></i> Inscription: 5 000 F</div>
+                <button onclick="selectGroup(3, 'Groupe 3', 40, 20000, 5000)"><i class="fas fa-pen"></i> Choisir ce groupe</button>
+            </div>
+        </div>
+
+        <!-- Formulaire d'inscription -->
+        <div class="inscription-section" id="inscription-form">
+            <h2>
+                <i class="fas fa-user-plus" style="color: #f39c12;"></i> 
+                Formulaire d'inscription
+                <i class="fas fa-whatsapp" style="color: #25D366;"></i>
+            </h2>
+
+            <div class="form-row">
+                <div class="form-group">
+                    <label><i class="fas fa-user"></i> Nom</label>
+                    <input type="text" id="nom" class="form-control" placeholder="Votre nom" required>
+                </div>
+                <div class="form-group">
+                    <label><i class="fas fa-user-tag"></i> Prénom</label>
+                    <input type="text" id="prenom" class="form-control" placeholder="Votre prénom" required>
+                </div>
+            </div>
+
+            <div class="form-row">
+                <div class="form-group">
+                    <label><i class="fas fa-birthday-cake"></i> Âge</label>
+                    <input type="number" id="age" class="form-control" placeholder="ex: 20" min="15" max="60" required>
+                </div>
+                <div class="form-group">
+                    <label><i class="fas fa-venus-mars"></i> Sexe</label>
+                    <select id="sexe" class="form-control" required>
+                        <option value="" disabled selected>-- Sélectionnez --</option>
+                        <option value="Féminin">Fille / Femme</option>
+                        <option value="Masculin">Garçon / Homme</option>
+                    </select>
+                </div>
+            </div>
+
+            <div class="form-row">
+                <div class="form-group">
+                    <label><i class="fas fa-phone-alt"></i> Téléphone (WhatsApp)</label>
+                    <input type="tel" id="telephone" class="form-control" placeholder="229 01 23 45 67" value="+229" required>
+                    <div class="phone-hint"><i class="fas fa-info-circle"></i> Inclure l'indicatif (+229 pour Bénin)</div>
+                </div>
+                <div class="form-group">
+                    <label><i class="fas fa-layer-group"></i> Groupe choisi</label>
+                    <select id="groupe" class="form-control" onchange="updatePrix()" required>
+                        <option value="" disabled selected>-- Choisissez un groupe --</option>
+                        <option value="Groupe 1 (10 tâches, 5000F/sem)">Groupe 1 - 10 tâches/jour, 5000F/sem</option>
+                        <option value="Groupe 2 (25 tâches, 12000F/sem)">Groupe 2 - 25 tâches/jour, 12000F/sem</option>
+                        <option value="Groupe 3 (40 tâches, 20000F/sem)">Groupe 3 - 40 tâches/jour, 20000F/sem</option>
+                    </select>
+                </div>
+            </div>
+
+            <div class="form-row">
+                <div class="form-group">
+                    <label><i class="fas fa-money-bill-wave"></i> Prix d'inscription</label>
+                    <input type="text" id="prix" class="form-control" placeholder="S'affiche automatiquement" readonly style="background: #f0f7fb; font-weight: bold; color: #c0392b;">
+                </div>
+            </div>
+
+            <!-- Affichage du prix (pour confirmation) -->
+            <div style="text-align: center;">
+                <span class="prix-affiche" id="prixDisplay">0 F CFA</span>
+            </div>
+
+            <!-- Bouton d'envoi WhatsApp -->
+            <button class="btn-whatsapp" onclick="envoyerWhatsApp()">
+                <i class="fab fa-whatsapp"></i> 
+                Envoyer l'inscription
+            </button>
+            <p style="text-align: center; margin-top: 15px; color: #555;">
+                <i class="fas fa-lock" style="color:green;"></i> 
+                Les informations seront envoyées directement au recruteur (2290145484875)
+            </p>
+        </div>
+
+        <footer>
+            <i class="fas fa-heart" style="color: #e74c3c;"></i> 
+            Rejoignez notre équipe et commencez à gagner dès maintenant !
+        </footer>
+    </div>
+
+    <script>
+        // Fonction pour pré-remplir le formulaire depuis les cartes
+        function selectGroup(num, libelle, taches, salaire, frais) {
+            // Mettre à jour le champ groupe
+            let groupeSelect = document.getElementById('groupe');
+            if (num === 1) groupeSelect.value = "Groupe 1 (10 tâches, 5000F/sem)";
+            else if (num === 2) groupeSelect.value = "Groupe 2 (25 tâches, 12000F/sem)";
+            else if (num === 3) groupeSelect.value = "Groupe 3 (40 tâches, 20000F/sem)";
+
+            // Mettre à jour le prix inscription
+            document.getElementById('prix').value = frais + " F";
+            document.getElementById('prixDisplay').innerText = frais + " F CFA";
+
+            // Scroll vers le formulaire
+            document.getElementById('inscription-form').scrollIntoView({ behavior: 'smooth' });
+        }
+
+        // Fonction pour mettre à jour le prix selon le groupe sélectionné dans la liste déroulante
+        function updatePrix() {
+            let groupe = document.getElementById('groupe').value;
+            let prixField = document.getElementById('prix');
+            let prixDisplay = document.getElementById('prixDisplay');
+            let frais = 0;
+
+            if (groupe.includes("Groupe 1")) frais = 2200;
+            else if (groupe.includes("Groupe 2")) frais = 3500;
+            else if (groupe.includes("Groupe 3")) frais = 5000;
+            else frais = 0;
+
+            prixField.value = frais ? frais + " F" : "";
+            prixDisplay.innerText = frais ? frais + " F CFA" : "0 F CFA";
+        }
+
+        // Fonction principale d'envoi WhatsApp
+        function envoyerWhatsApp() {
+            // Récupération des valeurs
+            let nom = document.getElementById('nom').value.trim();
+            let prenom = document.getElementById('prenom').value.trim();
+            let age = document.getElementById('age').value.trim();
+            let sexe = document.getElementById('sexe').value;
+            let telephone = document.getElementById('telephone').value.trim();
+            let groupe = document.getElementById('groupe').value;
+            let prix = document.getElementById('prix').value.trim();
+
+            // Vérifications basiques
+            if (!nom || !prenom || !age || !sexe || !telephone || !groupe || !prix) {
+                alert("❌ Veuillez remplir tous les champs du formulaire.");
+                return;
+            }
+
+            if (telephone.length < 9) {
+                alert("❌ Le numéro de téléphone semble incomplet. Ajoutez l'indicatif (ex: +229 01 23 45 67).");
+                return;
+            }
+
+            // Nettoyer le prix pour n'avoir que le nombre
+            let prixNumber = prix.replace(/[^0-9]/g, '');
+
+            // Construction du message pour WhatsApp
+            let message = `*Nouvelle inscription - Jeunes Talents Benin*%0A%0A` +
+                          `👤 *Nom* : ${nom}%0A` +
+                          `👤 *Prénom* : ${prenom}%0A` +
+                          `🎂 *Âge* : ${age} ans%0A` +
+                          `⚥ *Sexe* : ${sexe}%0A` +
+                          `📞 *WhatsApp* : ${telephone}%0A` +
+                          `📦 *Groupe choisi* : ${groupe}%0A` +
+                          `💰 *Frais d'inscription* : ${prixNumber} FCFA%0A%0A` +
+                          `🔹 _À traiter rapidement_`;
+
+            // Numéro du recruteur (fixe)
+            let numeroRecruteur = "2290145484875"; // Sans le + pour le lien
+
+            // Création du lien WhatsApp (version API)
+            let url = `https://api.whatsapp.com/send?phone=${numeroRecruteur}&text=${message}`;
+
+            // Ouvrir dans un nouvel onglet
+            window.open(url, '_blank');
+
+            // Optionnel : petit message de confirmation
+            alert("✅ Redirection vers WhatsApp. Il ne vous reste plus qu'à envoyer le message.");
+        }
+
+        // Initialisation : prix par défaut si groupe pré-sélectionné
+        window.onload = function() {
+            updatePrix();
+        };
+    </script>
+</body>
+</html>
